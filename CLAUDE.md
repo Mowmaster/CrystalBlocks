@@ -22,7 +22,7 @@ NeoForge 26.3.0.94, Minecraft 26.3. I'm coming from 1.20 and JDK 8. Explain new 
 - Tech blocks (`CBTintableTechBlock`, `CBTintableTech3DBlock`): full metal blocks, region 0 stone base, region 1 glowing lines (`tintable_pulsing`). Glow elements use element-level `"light_emission": 15` + `"neoforge_data": { "ambient_occlusion": false }`. Flat version: base faces inset 0.01 under the glow faces (coplanar opaque faces z-fight); click region comes from a 16x16 pattern mapped per face. Raised version: lines stand 1px out of a stone core; a click in the outer layer on exactly one axis is a line.
 - Storage: MowLib's `ITintHolder` is what dyeing/picker/tint sources read; MowLib's `CBTintData` holds colours for block entities that extend vanilla containers (the chest and barrel here). `IColorableBlock#usesTintBlockEntity()` false for those, `getDefaultColor(region)` for non-white defaults.
 - Chest (`CBTintableChest`, extends vanilla `ChestBlock`): bottom is a block model, lid drawn by `CBTintableChestRenderer` from standalone models (`*_lid_textured`). Diamond/gold on the knob locks it to the placer (diamond: no automation, owner-only breaking; both explosion-proof). Barrel (`CBTintableBarrel`): opens for players or redstone.
-- Bulk storage: MowLib's `CBBulkItemHandler` and `CBBulkStorageBlock` (+ block entity, MowLib's `mowlib:bulk_storage` type and item capability). This mod's piles (`Blocks/Storage`) subclass it with shape/tint regions, capacity + item tag in the constructor (`CBIngotPile` c:ingots, `CBLogPile` minecraft:logs).
+- Bulk storage: MowLib's `CBBulkItemHandler` and `CBBulkStorageBlock` (+ block entity, MowLib's `mowlib:bulk_storage` type and item capability). This mod's piles (`Blocks/Storage`) subclass it with shape/tint regions, capacity + item tag in the constructor (`CBIngotPile` c:ingots, `CBLogPile` minecraft:logs, `CBOrePile` c:raw_materials).
 - Recipes: set blocks only come from the stonecutter, 1:1 within each set's item tag (`CBTags.SET_TAGS`, extras listed per set). Keep stonecutter counts at 1 to avoid dupes. Only stone and log have a recipe for their first block.
 
 - Paths (`Blocks/Path/CBPathBlock`, `CBBlockRegistry.PATHS`): gravel, sand, red sand, clay and mud paths like vanilla's dirt path (turn back into the source block under something solid, drop it). Models reuse `minecraft:block/dirt_path` with the source texture (`CBPathModels`). The tamper (`CBTamperItem`) makes them, and dirt paths. `#crystalblocks:path_blocks` = all paths incl. dirt path.
@@ -49,12 +49,23 @@ NeoForge 26.3.0.94, Minecraft 26.3. I'm coming from 1.20 and JDK 8. Explain new 
 
 ## MowLib (shared library)
 - This mod depends on MowLib (mod id `mowlib`, package `com.mowmaster.mowlib`), bundled with Jar-in-Jar from
-  mavenLocal (`com.mowmaster.mowlib:mowlib`, range `[0.0.4,1.0.0)`, built against 0.0.4). Source: `Mowmaster/MowLib`, branch
-  `NeoForge-26x`; the version this project builds against is the tag matching `prefer` in build.gradle.
+  mavenLocal (range `[0.0.4,1.0.0)`, built against 0.0.5). Source: `Mowmaster/MowLib`, branch `NeoForge-26x`; the
+  version this project builds against is the tag matching `prefer` in build.gradle.
+- MowLib builds for several Minecraft versions from one set of sources (Stonecutter; currently 26.3 and 26.1.2) and
+  publishes each under its own Maven name: `com.mowmaster.mowlib:mowlib-<minecraft version>` (`mowlib-26.3`,
+  `mowlib-26.1.2`). build.gradle asks for `name: "mowlib-${minecraft_version}"` (double quotes, so Gradle fills in
+  the version). The old single name `com.mowmaster.mowlib:mowlib` is gone (0.0.4 and earlier only).
+- This mod is still 26.3 only (not on Stonecutter yet).
 - Before writing a shared system (tinting, storage, filters, transport, paging, knapping, bonus drops, tooltips,
   renderers...), clone MowLib and check whether it already exists there. Use it; don't copy it into this mod.
 - Don't edit MowLib from this project's session. If something belongs in MowLib, or MowLib needs a change, write
   it up as a `mowlib-from-<mod id>.zip` (MowLib files + notes + migration), the same way as before.
+- Code for MowLib must compile for every version MowLib builds (26.3 and 26.1.2). When an extraction uses an API
+  that differs between them, say so in its NOTES.md and give the 26.1.2 version if known (NeoForge branch `26.1.x`),
+  so the MowLib session can add a version comment. MowLib's CLAUDE.md ("Versions (Stonecutter)") lists the
+  differences it already handles.
+- Open proposal: `mowlib-from-crystalblocks.zip` adds `CBBulkStorageBlock#onContentsChanged`. Once MowLib has it,
+  `CBOrePile` overrides it and drops its random ticks and `attack` override.
 - MowLib's CLAUDE.md lists what it contains and its rules. When MowLib updates, read its `CHANGELOG.md` (the "Check" lines) and refactor here.
 - From MowLib 0.0.4: horizontal facing helpers come from `com.mowmaster.mowlib.block.HorizontalFacing` (`FACING`,
   `quarterTurns`, `rotate`, `mirror`; `CBPixelBox.quarterTurns` is deprecated). Six-way models built facing up (barrel,
@@ -70,4 +81,4 @@ NeoForge 26.3.0.94, Minecraft 26.3. I'm coming from 1.20 and JDK 8. Explain new 
 - Pull and read the repo only; never commit or push. I handle git.
 - For simple model fixes (a missing `tintindex`, `#`, texture key), just tell me the line to change; only send a model file when the geometry changes.
 - A stop hook flags my local merge commit `98f7959` as unverified; ignore it (don't amend or push).
-- To check 26.3 APIs, clone the public `neoforged/neoforge` repo (branch `26.3.x`) and read the 26.3 porting primer in `neoforged/.github` (`primers/26.3/index.md`; 26.1 and 26.2 primers cover earlier changes). NeoForge's docs are in the public `neoforged/Documentation` repo (`docs/`).
+- To check 26.3 APIs, clone the public `neoforged/neoforge` repo (branch `26.3.x`; `26.1.x` for 26.1.2, e.g. code going into MowLib) and read the 26.3 porting primer in `neoforged/.github` (`primers/26.3/index.md`; 26.1 and 26.2 primers cover earlier changes). NeoForge's docs are in the public `neoforged/Documentation` repo (`docs/`).
