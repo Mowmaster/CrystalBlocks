@@ -533,6 +533,8 @@ public abstract class CBBoltedBeamBlock extends Block implements IColorableBlock
                 int regions = Math.min(getTintRegionCount(), other.getTintRegionCount());
                 for (int region = 0; region < regions; region++)
                 {
+                    // Bolts stay grey: never copy into or out of a bolt region
+                    if (region == boltRegion() || region == other.boltRegion()) continue;
                     if (source.isDyed(region)) placed.setColor(region, source.getColor(region));
                 }
                 return;

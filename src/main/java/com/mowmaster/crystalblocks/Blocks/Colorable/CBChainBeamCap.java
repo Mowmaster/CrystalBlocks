@@ -26,6 +26,8 @@ public class CBChainBeamCap extends CBBoltedBeamBlock
     // Modelled with the plate on the north end: three quarter turns around X put the plate on top
     @Override public int modelXTurns() { return 3; }
     @Override protected List<List<CBPixelBox>> regionBoxes() { return size().capRegions(); }
+    // The plate's bolt heads: a fixed grey region after the metal (see CBBoltedBeamBlock#hasBolts)
+    @Override protected boolean hasBolts() { return true; }
     @Override protected CBPixelBox footprint() { return size().footprint(); }
     @Override public IntegerProperty offsetXProperty() { return size().offsetX(); }
     @Override public IntegerProperty offsetZProperty() { return size().offsetZ(); }

@@ -115,6 +115,14 @@ public class CBChainLantern extends CBBoltedBeamBlock implements SimpleWaterlogg
         return false;
     }
 
+    // Only the cap versions have a mounting plate, and so bolt heads: a fixed grey region after metal and glass
+    // (region 2, see CBBoltedBeamBlock#hasBolts)
+    @Override
+    protected boolean hasBolts()
+    {
+        return hasPlate();
+    }
+
     // ---- Beam setup ----
 
     @Override public Kind kind() { return size().kind(); }
