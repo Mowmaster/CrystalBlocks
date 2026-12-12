@@ -1,5 +1,6 @@
 package com.mowmaster.crystalblocks.CBDataGeneration;
 
+import com.mowmaster.mowlib.tint.IColorableBlock;
 import com.mowmaster.mowlib.util.CBPixelBox;
 import com.mowmaster.mowlib.block.HorizontalFacing;
 
@@ -350,11 +351,16 @@ public class CBBoltedModels
         });
     }
 
-    // Item with every tint index starting undyed
+    // Item with every tint index at the block's default colour: white for dyeable regions, grey for bolts.
+    // Item tints are 0xAARRGGBB, so the 0xFF000000 makes the colour opaque.
     private static void tintedItem(BlockModelGenerators blockModels, Block block, Identifier model, int tintCount)
     {
         ItemTintSource[] tints = new ItemTintSource[tintCount];
-        Arrays.fill(tints, new Dye(0xFFFFFFFF));
+        for (int index = 0; index < tintCount; index++)
+        {
+            int color = block instanceof IColorableBlock colorable ? colorable.getDefaultColor(index) : 0xFFFFFF;
+            tints[index] = new Dye(0xFF000000 | color);
+        }
         blockModels.itemModelOutput.accept(block.asItem(), ItemModelUtils.tintedModel(model, tints));
     }
 

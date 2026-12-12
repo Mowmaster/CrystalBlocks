@@ -1,6 +1,7 @@
 package com.mowmaster.crystalblocks;
 
 import com.mowmaster.crystalblocks.Blocks.CBBlockEntityRegistry;
+import com.mowmaster.crystalblocks.ClientSide.CBShaderTint;
 import com.mowmaster.crystalblocks.ClientSide.CBTintableChestRenderer;
 import com.mowmaster.crystalblocks.CrystalBlocks;
 import net.minecraft.client.Minecraft;
@@ -13,6 +14,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
@@ -51,5 +53,13 @@ public class CrystalBlocksClient {
             event.register(CBTintableChestRenderer.lidKey(type),
                     SimpleUnbakedStandaloneModel.simpleModelWrapper(CBTintableChestRenderer.lidModel(type)));
         }
+    }
+
+    // Item model tint types usable in items/*.json: "crystalblocks:shader" (the Shader's saved colours).
+    // (Block tints are registered by MowLib for every IColorableBlock; this is only for items.)
+    @SubscribeEvent
+    public static void registerItemTintSources(RegisterColorHandlersEvent.ItemTintSources event)
+    {
+        event.register(CBReferences.id("shader"), CBShaderTint.MAP_CODEC);
     }
 }

@@ -46,6 +46,7 @@ public class CBCreativeTabs
                 output.accept(CBItemRegistry.CRYSTAL_CHISEL_BASE);
                 output.accept(CBItemRegistry.TAMPER);
                 output.accept(CBItemRegistry.WRENCH);
+                output.accept(CBItemRegistry.SHADER);
             })
             .build());
 

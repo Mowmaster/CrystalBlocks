@@ -17,6 +17,12 @@ public class CBBoltedCornerSupportCap extends CBAccentedPillarCap
         super(properties, REGIONS);
     }
 
+    @Override
+    protected boolean hasBolts()
+    {
+        return true;
+    }
+
     // The model has its back on the south side; turn it half a turn so it faces the same way as the accented cap
     @Override
     protected int extraYTurns()

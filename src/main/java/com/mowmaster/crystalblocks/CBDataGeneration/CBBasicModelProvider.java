@@ -13,10 +13,23 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.data.PackOutput;
 import com.mowmaster.crystalblocks.Blocks.CBBlockSet;
 import net.minecraft.resources.Identifier;
+import net.minecraft.core.Holder;
+import net.minecraft.world.item.Item;
+
+import java.util.stream.Stream;
 
 public class CBBasicModelProvider  extends ModelProvider {
     public CBBasicModelProvider(PackOutput output) {
         super(output, CBReferences.MODID);
+    }
+
+    // NeoForge's ModelProvider fails if an item of this mod gets no item model here. The Shader's item model
+    // (items/shader.json) is hand-written, because its custom "crystalblocks:shader" tints are only registered in a
+    // running client, so it's left out of the check. filter keeps the stream entries the test is true for.
+    @Override
+    protected Stream<? extends Holder<Item>> getKnownItems()
+    {
+        return super.getKnownItems().filter(holder -> holder.value() != CBItemRegistry.SHADER.get());
     }
 
     @Override

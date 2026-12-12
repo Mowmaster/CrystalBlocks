@@ -24,6 +24,7 @@ public class CBBoltedSupportBeamCap extends CBBoltedBeamBlock
     }
 
     @Override public Kind kind() { return Kind.SQUARE; }
+    @Override protected boolean hasBolts() { return true; }
     @Override public boolean isCap() { return true; }
     @Override public int turnCount() { return 2; }
     @Override protected List<List<CBPixelBox>> regionBoxes() { return REGIONS; }

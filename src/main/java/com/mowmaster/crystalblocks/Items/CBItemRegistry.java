@@ -3,6 +3,7 @@ package com.mowmaster.crystalblocks.Items;
 import com.mowmaster.crystalblocks.CBReferences;
 import com.mowmaster.mowlib.MowLibReferences;
 import com.mowmaster.crystalblocks.Items.Tools.BaseChisel;
+import com.mowmaster.crystalblocks.Items.Tools.CBShaderItem;
 import com.mowmaster.crystalblocks.Items.Tools.CBTamperItem;
 import com.mowmaster.crystalblocks.Items.Tools.CBWrenchItem;
 import net.minecraft.world.item.Item;
@@ -27,6 +28,8 @@ public class CBItemRegistry {
     public static final DeferredItem<Item> TAMPER = CBITEMS.registerItem("tamper_tool", properties -> new CBTamperItem(properties.durability(250)));
     // Turns blocks; no durability
     public static final DeferredItem<Item> WRENCH = CBITEMS.registerItem("wrench", properties -> new CBWrenchItem(properties.stacksTo(1)));
+    // Copies all of a block's tints and pastes them onto other blocks; one per stack, since each holds its own colours
+    public static final DeferredItem<Item> SHADER = CBITEMS.registerItem("shader", properties -> new CBShaderItem(properties.stacksTo(1)));
 
 
     public static void register(IEventBus eventBus)

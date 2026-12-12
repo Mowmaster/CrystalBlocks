@@ -1,5 +1,6 @@
 package com.mowmaster.crystalblocks.Items.Tools;
 
+import com.mowmaster.crystalblocks.Blocks.Colorable.CBBoltedBeamBlock;
 import com.mowmaster.mowlib.keys.IActivatable;
 import com.mowmaster.mowlib.keys.IPageKeyTool;
 
@@ -152,6 +153,10 @@ public class CBWrenchItem extends Item implements IPageKeyTool, IActivatable
     public static BlockState rotated(BlockState state, Level level, BlockPos pos, Direction.Axis axis, boolean clockwise)
     {
         if (isPartOfMultiblock(state) || state.getDestroySpeed(level, pos) < 0) return null;
+
+        // Beams turn around their own middle, staying where they sit in the block. rotate() (used below, and by
+        // structures) instead turns their position around the block's centre.
+        if (state.getBlock() instanceof CBBoltedBeamBlock beam) return beam.rotatedInPlace(state, axis, clockwise);
 
         if (axis == Direction.Axis.Y)
         {

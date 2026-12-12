@@ -329,10 +329,33 @@ public abstract class CBBoltedBeamBlock extends Block implements IColorableBlock
 
     // ---- Tint regions ----
 
+    // The bolts on bolted beams are always this grey. They use the tint index after the dyeable regions (the
+    // models' bolt faces have that "tintindex"); it has no click area, so it's never dyed and its default colour shows.
+    // MowLib gives every region a tint source, so an extra region is all a fixed tint needs.
+    public static final int BOLT_COLOR = 0x6E6E6E;
+
+    // true for blocks whose model has bolt faces
+    protected boolean hasBolts()
+    {
+        return false;
+    }
+
+    // The bolts' region (and tint index), or -1 without bolts
+    public int boltRegion()
+    {
+        return hasBolts() ? regionBoxes().size() : -1;
+    }
+
     @Override
     public int getTintRegionCount()
     {
-        return regionBoxes().size();
+        return regionBoxes().size() + (hasBolts() ? 1 : 0);
+    }
+
+    @Override
+    public int getDefaultColor(int region)
+    {
+        return region == boltRegion() ? BOLT_COLOR : CBTintBlockEntity.DEFAULT_TINT;
     }
 
     // Dye whichever part was clicked; higher regions (the smaller details) are checked first
@@ -515,6 +538,43 @@ public abstract class CBBoltedBeamBlock extends Block implements IColorableBlock
                 return;
             }
         }
+    }
+
+    // ---- The wrench: turning in place ----
+
+    // A quarter turn around the given axis through the beam's own middle, so it stays where it is in the block (a cap
+    // in a corner stays in that corner) and only its model turns. clockwise = seen from the axis' positive end.
+    // Turning around its own length changes the turn (if it has one); any other axis changes the facing.
+    // Returns null if nothing would change (e.g. spinning a beam with no turns, or tipping an always-upright block).
+    @Nullable
+    public BlockState rotatedInPlace(BlockState state, Direction.Axis axis, boolean clockwise)
+    {
+        Direction facing = facing(state);
+        BlockState turned = state;
+        int turn = turn(state);
+
+        if (axis == facing.getAxis())
+        {
+            if (turnProperty() == null) return null;
+            // turn counts clockwise seen from the model's top; seen from the axis' positive end that's the same way
+            // when the top points that way, and the other way when it points back
+            boolean sameWay = clockwise == (facing.getAxisDirection() == Direction.AxisDirection.POSITIVE);
+            turn = Math.floorMod(turn + (sameWay ? 1 : -1), turnCount());
+            turned = turned.setValue(turnProperty(), turn);
+        }
+        else
+        {
+            if (alwaysUpright()) return null;
+            turned = withFacing(turned, clockwise ? facing.getClockWise(axis) : facing.getCounterClockWise(axis));
+        }
+
+        // Keep the body's middle where it was: a zero-size box there, matched across the beam's (new) length
+        CBPixelBox body = worldFootprint(state);
+        double x = (body.minX() + body.maxX()) / 2;
+        double y = (body.minY() + body.maxY()) / 2;
+        double z = (body.minZ() + body.maxZ()) / 2;
+        BlockState fitted = bestFit(turned, new CBPixelBox(x, y, z, x, y, z), false, turn);
+        return fitted == state ? null : fitted;
     }
 
     // ---- Rotation (structures, other mods' rotation tools) ----

@@ -1,0 +1,245 @@
+{
+  "title": {
+    "translate": "guide.crystalblocks.wrench.title"
+  },
+  "items": [
+    "crystalblocks:wrench"
+  ],
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "crystalblocks:tintable_stone_stairs[facing=north,half=bottom]"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.crystalblocks.wrench.1"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2,
+        2.5
+      ],
+      "ticks": 40,
+      "item": "crystalblocks:wrench"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "crystalblocks:tintable_stone_stairs[facing=east,half=bottom]"
+    },
+    {
+      "type": "idle",
+      "ticks": 20
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2,
+        2.5
+      ],
+      "ticks": 40,
+      "item": "crystalblocks:wrench"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "crystalblocks:tintable_stone_stairs[facing=south,half=bottom]"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.crystalblocks.wrench.2"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2,
+        2.5
+      ],
+      "ticks": 40,
+      "item": "crystalblocks:wrench",
+      "sneak": true
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "crystalblocks:tintable_stone_stairs[facing=east,half=bottom]"
+    },
+    {
+      "type": "idle",
+      "ticks": 40
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.crystalblocks.wrench.3"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        1.5,
+        3
+      ]
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.5,
+        3
+      ],
+      "ticks": 40,
+      "item": "crystalblocks:wrench"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "crystalblocks:tintable_stone_stairs[facing=west,half=top]"
+    },
+    {
+      "type": "idle",
+      "ticks": 40
+    },
+    {
+      "type": "hide",
+      "pos": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "crystalblocks:tintable_metal_column[axis=y]",
+      "data": {
+        "color": 3949738
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.crystalblocks.wrench.4"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        1.5,
+        3
+      ]
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        1.5,
+        3
+      ],
+      "ticks": 40,
+      "item": "crystalblocks:wrench"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "crystalblocks:tintable_metal_column[axis=x]",
+      "data": {
+        "color": 3949738
+      }
+    },
+    {
+      "type": "idle",
+      "ticks": 60
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.crystalblocks.wrench.5"
+      },
+      "ticks": 140
+    },
+    {
+      "type": "idle",
+      "ticks": 140
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package com.mowmaster.crystalblocks.Blocks.Colorable;
 
+import com.mowmaster.mowlib.tint.CBTintBlockEntity;
 import com.mowmaster.mowlib.tint.IColorableBlock;
 import com.mowmaster.mowlib.util.CBPixelBox;
 
@@ -69,10 +70,27 @@ public abstract class CBAccentedBlock extends Block implements IColorableBlock
 
     // ---- Tint regions ----
 
+    // Bolts: a fixed grey region after the dyeable ones (see CBBoltedBeamBlock.BOLT_COLOR)
+    protected boolean hasBolts()
+    {
+        return false;
+    }
+
+    public int boltRegion()
+    {
+        return hasBolts() ? regionBoxes.size() : -1;
+    }
+
     @Override
     public int getTintRegionCount()
     {
-        return regionBoxes.size();
+        return regionBoxes.size() + (hasBolts() ? 1 : 0);
+    }
+
+    @Override
+    public int getDefaultColor(int region)
+    {
+        return region == boltRegion() ? CBBoltedBeamBlock.BOLT_COLOR : CBTintBlockEntity.DEFAULT_TINT;
     }
 
     // Dye whichever part was clicked. Higher regions are checked first, so smaller detail parts

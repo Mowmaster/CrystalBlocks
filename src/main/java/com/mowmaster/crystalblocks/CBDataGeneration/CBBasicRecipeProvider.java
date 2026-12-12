@@ -12,6 +12,7 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.tags.ItemTags;
+import net.neoforged.neoforge.common.Tags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -68,6 +69,21 @@ public class CBBasicRecipeProvider extends RecipeProvider
                 .define('C', Items.COPPER_INGOT)
                 .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
                 .save(output, CBReferences.MODID + ".wrench");
+
+        // Shader: paper around any dye
+        shaped(RecipeCategory.TOOLS, CBItemRegistry.SHADER.get(), 1)
+                .pattern("PPP")
+                .pattern("PDP")
+                .pattern("PPP")
+                .define('P', Items.PAPER)
+                .define('D', Tags.Items.DYES)
+                .unlockedBy(getHasName(Items.PAPER), has(Items.PAPER))
+                .save(output, CBReferences.MODID + ".shader");
+        // Crafting a shader on its own gives a blank one (the result has no saved colours)
+        shapeless(RecipeCategory.TOOLS, CBItemRegistry.SHADER.get(), 1)
+                .requires(CBItemRegistry.SHADER.get())
+                .unlockedBy(getHasName(CBItemRegistry.SHADER.get()), has(CBItemRegistry.SHADER.get()))
+                .save(output, CBReferences.MODID + ".shader_reset");
 
         // MowLib's colour picker, made from CrystalBlocks blocks
         shapeless(RecipeCategory.TOOLS, MowLibItems.COLOR_PICKER.get(), 1)

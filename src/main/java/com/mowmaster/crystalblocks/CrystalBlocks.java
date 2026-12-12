@@ -2,6 +2,7 @@ package com.mowmaster.crystalblocks;
 
 import com.mowmaster.crystalblocks.Blocks.CBBlockEntityRegistry;
 import com.mowmaster.crystalblocks.Blocks.CBBlockRegistry;
+import com.mowmaster.crystalblocks.Items.CBDataComponents;
 import com.mowmaster.crystalblocks.Items.CBItemRegistry;
 import com.mowmaster.crystalblocks.Loot.CBLootModifiers;
 import org.slf4j.Logger;
@@ -28,6 +29,7 @@ public class CrystalBlocks {
         modEventBus.addListener(this::commonSetup);
 
         CBItemRegistry.register(modEventBus);
+        CBDataComponents.register(modEventBus);
         CBBlockRegistry.register(modEventBus);
         CBBlockEntityRegistry.register(modEventBus);
         CBLootModifiers.register(modEventBus);

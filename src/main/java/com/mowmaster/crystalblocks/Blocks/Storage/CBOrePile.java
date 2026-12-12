@@ -121,14 +121,6 @@ public class CBOrePile extends CBBulkStorageBlock
         return InteractionResult.SUCCESS;
     }
 
-    // Taking ore out may empty it
-    @Override
-    protected void attack(BlockState state, Level level, BlockPos pos, Player player)
-    {
-        super.attack(state, level, pos, player);
-        updateAutoTint(level, pos, state);
-    }
-
     // ---- Auto tint ----
 
     // Random ticks catch ore put in by hoppers and pipes
@@ -145,7 +137,8 @@ public class CBOrePile extends CBBulkStorageBlock
     }
 
     // Sets the colour from the stored ore, if auto tint is on and the colour isn't already right.
-    // An empty heap, or ore with no known raw block colour, goes back to undyed (the plain grey texture).
+    // An empty heap, or ore with no known raw block colour, keeps whatever colour it has: taking the last ore out
+    // doesn't turn it back to grey.
     public static void updateAutoTint(Level level, BlockPos pos, BlockState state)
     {
         if (level.isClientSide() || !state.hasProperty(AUTO_TINT) || !state.getValue(AUTO_TINT)) return;
@@ -153,9 +146,9 @@ public class CBOrePile extends CBBulkStorageBlock
 
         // An ItemResource is an item plus its data components, without a count; slot 0 is the only slot
         ItemResource stored = storage.getItems().getResource(0);
-        Integer color = stored.isEmpty() ? null : rawBlockColor(stored.getItem());
-        int wanted = color == null ? CBTintBlockEntity.UNDYED : color;
-        if (storage.getColor(0) != wanted) storage.setColor(0, wanted);
+        if (stored.isEmpty()) return;
+        Integer color = rawBlockColor(stored.getItem());
+        if (color != null && storage.getColor(0) != color) storage.setColor(0, color);
     }
 
     // The block_colors colour of the raw block for a raw ore item: <namespace>:raw_iron -> <namespace>:raw_iron_block.

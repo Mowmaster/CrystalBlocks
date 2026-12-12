@@ -1,0 +1,161 @@
+{
+  "title": {
+    "translate": "guide.crystalblocks.tamper.title"
+  },
+  "items": [
+    "crystalblocks:tamper_tool"
+  ],
+  "steps": [
+    {
+      "type": "show",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "minecraft:gravel"
+    },
+    {
+      "type": "show",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "minecraft:sand"
+    },
+    {
+      "type": "show",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "minecraft:dirt"
+    },
+    {
+      "type": "idle",
+      "ticks": 10
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.crystalblocks.tamper.1"
+      },
+      "ticks": 100,
+      "point": [
+        1.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "type": "click",
+      "point": [
+        1.5,
+        2,
+        2.5
+      ],
+      "ticks": 40,
+      "item": "crystalblocks:tamper_tool"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "place",
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "state": "crystalblocks:gravel_path"
+    },
+    {
+      "type": "idle",
+      "ticks": 20
+    },
+    {
+      "type": "click",
+      "point": [
+        2.5,
+        2,
+        2.5
+      ],
+      "ticks": 40,
+      "item": "crystalblocks:tamper_tool"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "place",
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "state": "crystalblocks:sand_path"
+    },
+    {
+      "type": "idle",
+      "ticks": 20
+    },
+    {
+      "type": "click",
+      "point": [
+        3.5,
+        2,
+        2.5
+      ],
+      "ticks": 40,
+      "item": "crystalblocks:tamper_tool"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "place",
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "state": "minecraft:dirt_path"
+    },
+    {
+      "type": "idle",
+      "ticks": 30
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.crystalblocks.tamper.2"
+      },
+      "ticks": 100,
+      "point": [
+        2.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "type": "idle",
+      "ticks": 110
+    },
+    {
+      "type": "text",
+      "text": {
+        "translate": "guide.crystalblocks.tamper.3"
+      },
+      "ticks": 120
+    },
+    {
+      "type": "idle",
+      "ticks": 120
+    }
+  ]
+}
